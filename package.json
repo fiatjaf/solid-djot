@@ -1,6 +1,6 @@
 {
   "name": "solid-djot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Customizable SolidJS component that renders Djot from an AST",
   "type": "module",
   "main": "./dist/index.js",
@@ -47,6 +47,5 @@
     "typescript": "^5.4.5",
     "vite": "^5.2.12",
     "vite-plugin-solid": "^2.10.2"
-  },
-  "scripts": {}
+  }
 }
