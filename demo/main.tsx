@@ -1,47 +1,84 @@
-import { For, render } from "solid-js/web"
-import { SolidDjot } from "../src/SolidDjot"
+import { createSignal } from "solid-js"
+import { Dynamic, render } from "solid-js/web"
+import { Djot, type Components } from "../src/index"
 
-const sample = `# Solid Djot Demo
+const sample = `# solid-djot
 
-This is *djot* with a [link](https://example.com).
+A safe Djot renderer for Solid. This paragraph has _emphasis_, *strong text*,
+a [link](https://example.com), \`inline code\`, and a footnote[^1].
 
-- One
-- Two
-- Three
+- A bullet
+- Another bullet
 
-1. First
-2. Second
+- [x] A completed task
+- [ ] An open task
 
-> A block quote with **strong** text.
+| Name | Value |
+|:-----|------:|
+| one  |     1 |
+| two  |     2 |
+
+> A quote.
 
 \`\`\`js
-console.log("hello djot");
+console.log("this is a code block")
+\`\`\`
+
+[^1]: This footnote is linked and numbered automatically.
+
+\`\`\`=html
+<script>alert("raw HTML is rendered as text, not executed")</script>
 \`\`\`
 `
 
-render(
-  () => (
-    <main style={{ "font-family": "Georgia, serif", padding: "2rem", "max-width": "720px" }}>
-      <SolidDjot
-        text={sample}
-        renderers={{
-          heading: props => (
-            <h1 style={{ "letter-spacing": "0.04em", "text-transform": "uppercase" }}>
-              {props.renderChildren(props.node.children)}
-            </h1>
-          ),
-          bullet_list: props => (
-            <For each={props.node.children}>
-              {item => (
-                <span>
-                  <span style="color: blue">{props.renderChildren(item.children)}</span>,&nbsp;
-                </span>
-              )}
-            </For>
-          )
-        }}
-      />
-    </main>
+const components: Components = {
+  heading: props => (
+    <Dynamic component={`h${props.level}`} id={props.attributes.id} class="demo-heading">
+      {props.children}
+    </Dynamic>
   ),
-  document.getElementById("root") as HTMLElement
-)
+
+  link: props => (
+    <a href={props.href} target="_blank" rel="noopener noreferrer">
+      {props.children} ↗
+    </a>
+  ),
+
+  code_block: props => (
+    <pre class="demo-code">
+      <code>{props.node.text}</code>
+    </pre>
+  ),
+
+  image: props => (
+    <figure>
+      <img src={props.src} alt={props.alt} />
+      <figcaption>{props.alt}</figcaption>
+    </figure>
+  )
+}
+
+function App() {
+  const [skipHtml, setSkipHtml] = createSignal(false)
+
+  return (
+    <main class="page">
+      <label class="toggle">
+        <input
+          type="checkbox"
+          checked={skipHtml()}
+          onChange={event => setSkipHtml(event.currentTarget.checked)}
+        />
+        Hide raw HTML blocks
+      </label>
+
+      <article>
+        <Djot components={components} skipHtml={skipHtml()}>
+          {sample}
+        </Djot>
+      </article>
+    </main>
+  )
+}
+
+render(() => <App />, document.getElementById("root") as HTMLElement)

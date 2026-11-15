@@ -1,5 +1,5 @@
-import { fileURLToPath } from "url"
-import { dirname, resolve } from "path"
+import { fileURLToPath } from "node:url"
+import { dirname, resolve } from "node:path"
 import { defineConfig } from "vite"
 import solid from "vite-plugin-solid"
 

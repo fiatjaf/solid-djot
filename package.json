@@ -1,19 +1,22 @@
 {
   "name": "solid-djot",
-  "version": "0.1.1",
-  "description": "Customizable SolidJS component that renders Djot from an AST",
+  "version": "0.2.0",
+  "description": "Safe, customizable SolidJS renderer for Djot documents",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "default": "./dist/index.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "keywords": [
@@ -22,10 +25,11 @@
     "djot",
     "markdown",
     "markup",
-    "component"
+    "component",
+    "renderer"
   ],
   "author": "",
-  "license": "MIT",
+  "license": "Unlicense",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fiatjaf/solid-djot.git"
@@ -41,11 +45,22 @@
     "@djot/djot": "^0.3.2"
   },
   "devDependencies": {
-    "@types/node": "^20.14.2",
+    "@types/node": "^22.10.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.3.3",
-    "solid-js": "^1.8.17",
-    "typescript": "^5.4.5",
-    "vite": "^5.2.12",
-    "vite-plugin-solid": "^2.10.2"
+    "solid-js": "^1.9.19",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-solid": "^2.11.16",
+    "vitest": "^5.1.0"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "vite --config demo/vite.config.ts",
+    "format": "prettier --write .",
+    "prepublishOnly": "npm run build"
   }
 }

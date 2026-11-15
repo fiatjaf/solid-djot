@@ -3,7 +3,130 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Solid Djot Demo</title>
+    <title>solid-djot demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #fbfaf7;
+        --fg: #1d1d1b;
+        --muted: #66645f;
+        --border: #dedbd3;
+        --accent: #8a4b2b;
+        --code-bg: #f0ede7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171614;
+          --fg: #ece9e2;
+          --muted: #a8a49b;
+          --border: #37342f;
+          --accent: #e0a07a;
+          --code-bg: #23211e;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Georgia, "Iowan Old Style", serif;
+        line-height: 1.6;
+      }
+
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 6rem;
+      }
+
+      .toggle {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 2rem;
+        font:
+          0.85rem/1.2 system-ui,
+          sans-serif;
+        color: var(--muted);
+      }
+
+      .demo-heading {
+        margin-top: 2.2rem;
+        letter-spacing: -0.015em;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .demo-code {
+        padding: 1rem 1.25rem;
+        overflow-x: auto;
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+      }
+
+      .demo-code code {
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      }
+
+      code {
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        font-size: 0.9em;
+      }
+
+      :not(pre) > code {
+        padding: 0.1em 0.3em;
+        background: var(--code-bg);
+        border-radius: 0.25rem;
+      }
+
+      blockquote {
+        margin: 1.5rem 0;
+        padding-left: 1rem;
+        border-left: 3px solid var(--border);
+        color: var(--muted);
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th,
+      td {
+        padding: 0.35rem 0.6rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+
+      .djot-footnotes {
+        margin-top: 3rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .djot-footnote-backref {
+        margin-left: 0.35rem;
+        text-decoration: none;
+      }
+
+      .task-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .task-list input {
+        margin-right: 0.5rem;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
