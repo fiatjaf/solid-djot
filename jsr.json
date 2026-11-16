@@ -1,6 +1,0 @@
-{
-  "name": "@fiatjaf/solid-djot",
-  "version": "0.2.0",
-  "exports": "./src/index.ts",
-  "exclude": ["demo/", "node_modules/", "dist/", "test/"]
-}

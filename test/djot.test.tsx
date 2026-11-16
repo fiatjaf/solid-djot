@@ -50,6 +50,16 @@ const x = 1
     expect(container.querySelector("h1")?.textContent).toBe("Legacy")
   })
 
+  test("joins multiple source children without separators", () => {
+    const container = mount(() => (
+      <Djot>
+        {"# Multi"}
+        {"part\n"}
+      </Djot>
+    ))
+    expect(container.querySelector("h1")?.textContent).toBe("Multipart")
+  })
+
   test("renders raw HTML as escaped text, never as markup", () => {
     const container = mount(() => (
       <Djot>{`\`<img src=x onerror=alert(1)>\`{=html}
@@ -248,6 +258,11 @@ const x = 1
     expect(lists[1].getAttribute("start")).toBe("5")
   })
 
+  test("an explicit type attribute on an ordered list wins", () => {
+    const container = mount(() => <Djot>{"{type=I}\n1. one\n2. two\n"}</Djot>)
+    expect(container.querySelector("ol")?.getAttribute("type")).toBe("I")
+  })
+
   test("task lists render disabled checkboxes", () => {
     const container = mount(() => (
       <Djot>{`- [x] done
@@ -264,7 +279,7 @@ const x = 1
 
   test("footnotes are numbered, linked, and rendered once", () => {
     const container = mount(() => (
-      <Djot>{`a[^1] b[^1] c[^2]
+      <Djot idPrefix="djot-">{`a[^1] b[^1] c[^2]
 
 [^1]: first note
 [^2]: second note
@@ -286,6 +301,23 @@ const x = 1
     expect(footnotes[0].querySelector("a")?.getAttribute("href")).toBe("#djot-fnref-1")
     expect(footnotes[1].textContent).toContain("second note")
     expect(container.textContent).not.toContain("unused note")
+  })
+
+  test("footnote ids are unique per instance", () => {
+    const source = "a[^1]\n\n[^1]: note\n"
+    const container = mount(() => (
+      <>
+        <Djot>{source}</Djot>
+        <Djot>{source}</Djot>
+      </>
+    ))
+
+    const ids = [...container.querySelectorAll("[id]")].map(element => element.id)
+    expect(ids).toHaveLength(4)
+    expect(new Set(ids).size).toBe(4)
+    for (const ref of container.querySelectorAll(".djot-footnote-ref a")) {
+      expect(container.querySelector(ref.getAttribute("href")!)).not.toBeNull()
+    }
   })
 
   test("does not confuse footnote labels with object prototype properties", () => {

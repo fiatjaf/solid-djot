@@ -1,6 +1,6 @@
 import type * as Djot from "@djot/djot"
 import type { Component, JSX } from "solid-js"
-import type { SafeAttributes, UrlTransform } from "./sanitize"
+import type { SafeAttributes, UrlTransform } from "./sanitize.ts"
 
 export type DjotTag = Djot.AstNode["tag"]
 
@@ -119,8 +119,8 @@ export type DefaultComponents = {
 }
 
 export type DjotProps = DjotOptions & {
-  /** Djot source. This is the react-markdown style API. */
-  children?: string
+  /** Djot source. This is the react-markdown style API. Multiple strings are concatenated. */
+  children?: string | readonly string[]
   /** Alias for `children`, kept for compatibility with older versions. */
   text?: string
   /** Override any default renderer. */
@@ -129,6 +129,12 @@ export type DjotProps = DjotOptions & {
   renderers?: Components
   /** Options forwarded to `parse`. */
   parseOptions?: DjotParseOptions
+  /**
+   * Prefix for generated DOM ids (footnotes and their backlinks). Defaults to
+   * a prefix unique to each `<Djot>` instance so several documents on one
+   * page do not clash.
+   */
+  idPrefix?: string
 }
 
 /** @deprecated Use `Components`. */

@@ -1,6 +1,11 @@
 import type * as Djot from "@djot/djot"
-import type { FootnoteEntry, FootnoteIndex, FootnoteReferenceInfo, ResolvedOptions } from "./types"
-import { sanitizeUrlValue } from "./sanitize"
+import type {
+  FootnoteEntry,
+  FootnoteIndex,
+  FootnoteReferenceInfo,
+  ResolvedOptions
+} from "./types.ts"
+import { sanitizeUrlValue } from "./sanitize.ts"
 
 function referenceFor(doc: Djot.Doc, label: string): Djot.Reference | undefined {
   const reference = doc.references[label]
@@ -243,8 +248,10 @@ export function elementTag(node: Djot.AstNode): string {
 
 /**
  * Build the footnote index used for numbered references and backlinks.
+ *
+ * `idPrefix` is prepended to every generated DOM id.
  */
-export function buildFootnoteIndex(doc: Djot.Doc): FootnoteIndex {
+export function buildFootnoteIndex(doc: Djot.Doc, idPrefix = "djot-"): FootnoteIndex {
   const order: string[] = []
   const byLabel: Record<string, FootnoteEntry> = Object.create(null)
   const references = new WeakMap<Djot.FootnoteReference, FootnoteReferenceInfo>()
@@ -262,8 +269,8 @@ export function buildFootnoteIndex(doc: Djot.Doc): FootnoteIndex {
         entry = {
           label,
           number,
-          id: `djot-fn-${number}`,
-          backlinkId: `djot-fnref-${number}`
+          id: `${idPrefix}fn-${number}`,
+          backlinkId: `${idPrefix}fnref-${number}`
         }
         byLabel[label] = entry
         order.push(label)

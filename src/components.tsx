@@ -2,12 +2,20 @@ import { For } from "solid-js"
 import { Dynamic } from "solid-js/web"
 import type { JSX } from "solid-js"
 import type * as Djot from "@djot/djot"
-import type { ComponentProps, DefaultComponents } from "./types"
-import type { SafeAttributes } from "./sanitize"
-import { footnoteFor, mergeClass, smartPunctuationText } from "./props"
+import type { ComponentProps, DefaultComponents } from "./types.ts"
+import type { SafeAttributes } from "./sanitize.ts"
+import { footnoteFor, mergeClass, smartPunctuationText } from "./props.ts"
 
 function withOptionalSpan(attributes: SafeAttributes, content: JSX.Element): JSX.Element {
   return Object.keys(attributes).length > 0 ? <span {...attributes}>{content}</span> : content
+}
+
+const ORDERED_LIST_TYPES = ["1", "a", "A", "i", "I"] as const
+
+function orderedListTypeAttribute(
+  value: SafeAttributes[string]
+): (typeof ORDERED_LIST_TYPES)[number] | undefined {
+  return ORDERED_LIST_TYPES.find(type => type === value)
 }
 
 function hasAttributes(node: Djot.HasAttributes): boolean {
@@ -106,7 +114,7 @@ export const defaultComponents: DefaultComponents = {
     <ol
       {...props.attributes}
       start={props.start}
-      type={props.listType}
+      type={orderedListTypeAttribute(props.attributes.type) ?? props.listType}
       data-style={props.node.style}
     >
       {props.children}

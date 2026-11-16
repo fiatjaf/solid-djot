@@ -1,12 +1,12 @@
-import { For, createMemo } from "solid-js"
+import { For, createMemo, createUniqueId } from "solid-js"
 import type { Component, JSX } from "solid-js"
 import { createComponent } from "solid-js"
 import { parse } from "@djot/djot"
 import type * as DjotAst from "@djot/djot"
-import { defaultComponents } from "./components"
-import { buildFootnoteIndex, elementTag, getExtraProps, referenceAttributes } from "./props"
-import { sanitizeAttributes } from "./sanitize"
-import type { DjotProps, ResolvedOptions } from "./types"
+import { defaultComponents } from "./components.tsx"
+import { buildFootnoteIndex, elementTag, getExtraProps, referenceAttributes } from "./props.ts"
+import { sanitizeAttributes } from "./sanitize.ts"
+import type { DjotProps, ResolvedOptions } from "./types.ts"
 
 /**
  * Renders a Djot document.
@@ -21,6 +21,8 @@ import type { DjotProps, ResolvedOptions } from "./types"
 const Djot: Component<DjotProps> = props => {
   const source = createMemo(() => {
     const value = props.children ?? props.text ?? ""
+    // `<Djot>{a}{b}</Djot>` passes an array; join it instead of comma-separating.
+    if (Array.isArray(value)) return value.join("")
     return typeof value === "string" ? value : String(value)
   })
 
@@ -33,7 +35,10 @@ const Djot: Component<DjotProps> = props => {
     urlTransform: props.urlTransform
   }))
 
-  const footnoteIndex = createMemo(() => buildFootnoteIndex(doc()))
+  const instanceId = createUniqueId()
+  const footnoteIndex = createMemo(() =>
+    buildFootnoteIndex(doc(), props.idPrefix ?? `djot-${instanceId}-`)
+  )
 
   const allComponents = createMemo(() => ({
     ...defaultComponents,
@@ -106,4 +111,4 @@ const Djot: Component<DjotProps> = props => {
 }
 
 export { Djot, Djot as SolidDjot, defaultComponents, defaultComponents as defaultRenderers }
-export type { DjotProps, ResolvedOptions } from "./types"
+export type { DjotProps, ResolvedOptions } from "./types.ts"

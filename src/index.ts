@@ -1,6 +1,6 @@
-import { Djot } from "./Djot"
+import { Djot } from "./Djot.tsx"
 
-export { Djot, SolidDjot, defaultComponents, defaultRenderers } from "./Djot"
+export { Djot, SolidDjot, defaultComponents, defaultRenderers } from "./Djot.tsx"
 
 export type {
   BaseComponentProps,
@@ -19,7 +19,7 @@ export type {
   RendererProps,
   Renderers,
   ResolvedOptions
-} from "./types"
+} from "./types.ts"
 
 export {
   DEFAULT_ALLOWED_PROTOCOLS,
@@ -27,8 +27,8 @@ export {
   isSafeUrl,
   sanitizeAttributes,
   sanitizeUrlValue
-} from "./sanitize"
-export type { SafeAttributes, SanitizeOptions, UrlTransform } from "./sanitize"
+} from "./sanitize.ts"
+export type { SafeAttributes, SanitizeOptions, UrlTransform } from "./sanitize.ts"
 
 export {
   buildFootnoteIndex,
@@ -38,6 +38,6 @@ export {
   mergeClass,
   referenceAttributes,
   smartPunctuationText
-} from "./props"
+} from "./props.ts"
 
 export default Djot

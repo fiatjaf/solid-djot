@@ -1,0 +1,13 @@
+{
+  "name": "@fiatjaf/solid-djot",
+  "version": "0.2.0",
+  "exports": "./src/index.ts",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"]
+  },
+  "publish": {
+    "include": ["src/", "README.md", "LICENSE"]
+  }
+}

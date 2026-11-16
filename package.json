@@ -5,10 +5,11 @@
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "types": "./dist/source/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/source/index.d.ts",
+      "solid": "./dist/source/index.js",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     }
@@ -28,7 +29,7 @@
     "component",
     "renderer"
   ],
-  "author": "",
+  "author": "fiatjaf",
   "license": "Unlicense",
   "repository": {
     "type": "git",

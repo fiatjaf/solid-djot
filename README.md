@@ -161,6 +161,7 @@ div: props => <div {...sanitizeAttributes(props.node, "div", props.options)}>{pr
 | `allowStyles`      | `false`               | Allow a filtered subset of inline CSS from Djot attributes. |
 | `allowedProtocols` | `[]`                  | Extra URL protocols to allow, in addition to the defaults.  |
 | `urlTransform`     | `defaultUrlTransform` | Custom URL transform. Results are still protocol-checked.   |
+| `idPrefix`         | unique per instance   | Prefix for generated footnote ids.                          |
 
 ## Utilities
 
@@ -195,7 +196,7 @@ import {
 - `smartPunctuationText(type)` maps a `smart_punctuation` type to its
   typographic character.
 - `elementTag(node)` returns the element name used by the default renderer.
-- `buildFootnoteIndex(doc)` builds footnote numbering and ids.
+- `buildFootnoteIndex(doc, idPrefix?)` builds footnote numbering and ids.
 
 ## Security model
 
